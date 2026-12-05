@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+.dark {
+  --canvas: 9 11 14;
+  --surface: 13 16 20;
+  --raised: 18 22 27;
+  --overlay: 23 28 35;
+  --line: 33 39 47;
+  --line-strong: 47 56 67;
+  --ink: 231 236 242;
+  --muted: 148 159 172;
+  --faint: 99 110 123;
+  --accent: 56 214 190;
+  --accent-soft: 24 60 55;
+  --success: 76 202 138;
+  --warning: 234 179 86;
+  --danger: 244 113 120;
+  --violet: 167 139 250;
+
+  color-scheme: dark;
+}
+
+* {
+  border-color: rgb(var(--line));
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: rgb(var(--canvas));
+  color: rgb(var(--ink));
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+::selection {
+  background: rgba(56, 214, 190, 0.24);
+  color: rgb(var(--ink));
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--line-strong));
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--faint));
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-xl border border-line bg-surface shadow-panel;
+  }
+
+  .panel-flat {
+    @apply rounded-xl border border-line bg-surface;
+  }
+
+  .hairline {
+    @apply border-line;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-0;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+
+  .mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-feature-settings: "liga" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  .animate-in {
+    animation: fade-in 160ms ease-out both;
+  }
+  .animate-rise {
+    animation: slide-up 200ms ease-out both;
+  }
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  }
+}
+
+/* React Flow theming */
+.react-flow__background {
+  background-color: rgb(var(--canvas)) !important;
+}
+.react-flow__controls {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgb(var(--line));
+}
+.react-flow__controls-button {
+  background: rgb(var(--raised)) !important;
+  border-bottom: 1px solid rgb(var(--line)) !important;
+  fill: rgb(var(--muted));
+  color: rgb(var(--muted));
+}
+.react-flow__controls-button:hover {
+  background: rgb(var(--overlay)) !important;
+  fill: rgb(var(--ink));
+}
+.react-flow__minimap {
+  border: 1px solid rgb(var(--line));
+  border-radius: 8px;
+  overflow: hidden;
+}
+.react-flow__attribution {
+  display: none;
+}
+.react-flow__edge-path {
+  stroke: rgb(var(--line-strong));
+}
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: rgb(var(--accent));
+}
+
+/* Prism code */
+pre[class*="language-"],
+code[class*="language-"] {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 12.5px;
+  line-height: 1.65;
+  background: transparent;
+  text-shadow: none;
+}
